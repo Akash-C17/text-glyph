@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>FloweryText — Generative Typography Studio</title>
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Type any word and watch it bloom in Flower, Halloween, or 5 Elements worlds. Export PNG, SVG, or looping Posters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div id="app" data-mode="type">
+    <canvas id="main-canvas"></canvas>
+    <input id="hidden-input" type="text" aria-label="Type to generate art" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">
+
+    <!-- Top Bar: World Theme Selector + Mode Switcher -->
+    <header class="topbar">
+      <div class="world-switcher" role="tablist" aria-label="Art Theme">
+        <button class="world-btn" data-world="flower" role="tab">Flower</button>
+        <button class="world-btn" data-world="halloween" role="tab">Halloween</button>
+        <button class="world-btn" data-world="horror" role="tab">Ghost / Horror</button>
+      </div>
+
+      <div class="mode-switcher" role="tablist" aria-label="Studio Mode">
+        <button class="mode-btn" data-mode="type" role="tab">Type</button>
+        <button class="mode-btn" data-mode="poster" role="tab">Poster</button>
+      </div>
+    </header>
+
+    <!-- Type Mode Bottom Bar -->
+    <footer class="bottombar" id="type-bar">
+      <div class="hints">
+        <span class="hint-fine">type to grow</span>
+        <span class="hint-coarse">tap to type</span>
+        <span>space cuts</span>
+        <span>backspace withers</span>
+        <span>enter clears</span>
+        <span>click spawns</span>
+      </div>
+
+      <div class="controls" id="type-controls">
+        <div class="menu-wrap" data-menu="variant">
+          <button class="pill-btn" id="btn-variant" aria-expanded="false">Style: <span id="lbl-variant">Rose</span></button>
+          <div class="popover" id="pop-variant" hidden></div>
+        </div>
+
+        <div class="menu-wrap" data-menu="palette">
+          <button class="pill-btn" id="btn-palette" aria-expanded="false">
+            <span class="swatch-dot" id="swatch-palette"></span>
+            <span>Palette: <span id="lbl-palette">Rose Noir</span></span>
+          </button>
+          <div class="popover popover-wide" id="pop-palette" hidden></div>
+        </div>
+
+        <div class="menu-wrap" data-menu="effects">
+          <button class="pill-btn" id="btn-effects" aria-expanded="false">Effects</button>
+          <div class="popover" id="pop-effects" hidden></div>
+        </div>
+
+        <button class="pill-btn action-btn" id="btn-png">PNG</button>
+        <button class="pill-btn action-btn" id="btn-svg">SVG</button>
+      </div>
+    </footer>
+
+    <!-- Poster Mode Studio -->
+    <main class="poster-studio" id="poster-studio" hidden>
+      <div class="poster-stage">
+        <canvas id="poster-canvas" width="1080" height="1080"></canvas>
+      </div>
+
+      <aside class="poster-panel">
+        <div class="poster-status" id="poster-status">Type directly on stage</div>
+
+        <div class="poster-section">
+          <button class="primary-btn" id="btn-regrow">Regrow Seed</button>
+        </div>
+
+        <div class="poster-section">
+          <div class="section-label">Motion Preset</div>
+          <div class="preset-grid" id="preset-grid"></div>
+        </div>
+
+        <div class="poster-section poster-menus">
+          <div class="menu-wrap" data-menu="p-variant">
+            <button class="pill-btn" id="btn-p-variant" aria-expanded="false">Style: <span id="lbl-p-variant">Rose</span></button>
+            <div class="popover popover-up" id="pop-p-variant" hidden></div>
+          </div>
+
+          <div class="menu-wrap" data-menu="p-palette">
+            <button class="pill-btn" id="btn-p-palette" aria-expanded="false">
+              <span class="swatch-dot" id="swatch-p-palette"></span>
+              <span>Palette</span>
+            </button>
+            <div class="popover popover-up popover-wide" id="pop-p-palette" hidden></div>
+          </div>
+
+          <div class="menu-wrap" data-menu="p-effects">
+            <button class="pill-btn" id="btn-p-effects" aria-expanded="false">Effects</button>
+            <div class="popover popover-up" id="pop-p-effects" hidden></div>
+          </div>
+
+          <div class="menu-wrap" data-menu="p-size">
+            <button class="pill-btn" id="btn-p-size" aria-expanded="false">Size: <span id="lbl-p-size">1:1</span></button>
+            <div class="popover popover-up" id="pop-p-size" hidden></div>
+          </div>
+        </div>
+
+        <div class="poster-section export-row">
+          <button class="primary-btn" id="btn-export-video">Export Loop</button>
+          <button class="secondary-btn" id="btn-export-zip">PNG Frames (.zip)</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
